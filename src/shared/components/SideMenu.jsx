@@ -28,70 +28,8 @@ export default function SideMenu() {
       </div>
       <ul>
         <li className="px-1 py-1"></li>
-        {/* <li>
-          <a
-            href="#"
-            className="sidebar-item-utilities"
-          >
-            <svg
-              className="w-5 h-5 transition duration-75 group-hover:text-fg-brand"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"
-              />
-              <path
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"
-              />
-            </svg>
-            <span className="ms-3">Dashboard</span>
-          </a>
-        </li> */}
 
-
-        {/* <li>
-          <NavLink
-            to="/departamentos"
-            href="#"
-            className="sidebar-item-utilities"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              className="size-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
-              />
-            </svg>
-
-            <span className="ms-3">Departamentos</span>
-          </NavLink>
-        </li> */}
-
-
-        {/* inicio da div de configurações */}
         <li className="w-full text-white">
-
-
           <button
             type="button"
             className="sidebar-item-utilities w-full"
@@ -108,7 +46,6 @@ export default function SideMenu() {
               <span
                 className={`transition-transform ${configuracoesAbertas ? "rotate-180" : ""}`}
               >
-
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="size-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                 </svg>
@@ -193,106 +130,7 @@ export default function SideMenu() {
               </NavLink>
             </li>
           </ul>
-
-          {/*
-          <li>
-            <NavLink
-              to="/categorias"
-              href="#"
-              className="sidebar-item-utilities"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-                className="size-6"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
-                />
-              </svg>
-
-              <span className="ms-3">Categorias</span>
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/tipo-equipamento"
-              href="#"
-              className="sidebar-item-utilities"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-                className="size-6"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
-                />
-              </svg>
-
-              <span className="ms-3">Tipo de Equipamentos</span>
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/equipamentos"
-              href="#"
-              className="sidebar-item-utilities"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-                className="size-6"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
-                />
-              </svg>
-
-              <span className="ms-3">Equipamentos</span>
-            </NavLink>
-          </li>
-          */}
         </li>
-        {/* final da div de configurações */}
-        {/* <li>
-          <NavLink
-            to="/fornecedores"
-            className="sidebar-item-utilities"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              className="size-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z"
-              />
-            </svg>
-
-            <span className="ms-3">Fornecedores</span>
-          </NavLink>
-        </li> */}
 
         <li>
           <NavLink
@@ -317,30 +155,7 @@ export default function SideMenu() {
             <span className="ms-3">Histórico de Equipamentos</span>
           </NavLink>
         </li>
-        {/* <li>
-          <NavLink
-            to="/colaboradores"
-            href="#"
-            className="sidebar-item-utilities"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              className="size-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
-              />
-            </svg>
 
-            <span className="ms-3">Colaboradores</span>
-          </NavLink>
-        </li> */}
         <li className="w-full text-white">
           <div className="flex items-center w-full sidebar-item-utilities">
             <svg
@@ -358,7 +173,6 @@ export default function SideMenu() {
               />
             </svg>
             <span> Usuários</span>
-
           </div>
           <ul className="flex flex-col pl-4">
             <li>
