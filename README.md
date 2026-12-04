@@ -110,16 +110,12 @@ src/
 ├── features/
 │   ├── auth/                   # Login, logout, forgot password
 │   ├── categories/             # Categorias
-│   ├── collaborator/           # Colaboradores
-│   ├── department/             # Departamentos
 │   ├── equipment/              # Equipamentos
 │   ├── equipmentHistory/       # Histórico de equipamentos
 │   ├── equipmentType/          # Tipos de equipamento
-│   ├── manager/                # Gestores
 │   ├── permissions/            # Permissões (serviço/hook)
 │   ├── roles/                  # Perfis de acesso
 │   ├── status/                 # Status
-│   ├── supplier/               # Fornecedores
 │   └── user/                   # Usuários
 ├── shared/
 │   ├── api/                    # Axios compartilhado

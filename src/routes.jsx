@@ -4,8 +4,6 @@ import App from "./App";
 import AuthRoute from "./app/routes/authRoutes";
 import UserRoute from "./app/routes/userRoute";
 import EquipmentRoute from "./app/routes/equipmentRoute";
-// import SupplierRoute from "./pages/fornecedor/SupplierRoute";
-import CollaboratorRoute from "./app/routes/collaboratorRoute";
 import { ToastContainer } from 'react-toastify';
 import CategoryRoute from "./app/routes/categoryRoutes";
 import EquipmentTypeRoute from "./app/routes/equipmentTypeRoute";
@@ -23,8 +21,6 @@ export default function Router() {
           <Route path="roles/*" element={<RoleRoute />} />
           <Route path="equipamentos/*" element={<EquipmentRoute />} />
           <Route path="categorias/*" element={<CategoryRoute/>}/>
-          {/* <Route path="fornecedores/*" element={<SupplierRoute />} /> */}
-          <Route path="colaboradores/*" element={<CollaboratorRoute />} />
           <Route path="categoria/*" element={<CategoryRoute/>}/>
           <Route path="tipo-equipamento/*" element={<EquipmentTypeRoute/>}/>
           <Route
