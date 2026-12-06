@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import LoginPage from "../../features/auth/login/pages/LoginPage";
 import ForgotPasswordPage from "../../features/auth/forgotPassword/pages/ForgotPasswordPage";

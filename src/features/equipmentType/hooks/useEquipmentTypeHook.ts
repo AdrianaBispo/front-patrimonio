@@ -5,22 +5,18 @@ import { equipmentTypeService } from "../services/equipmentTypeService";
 import { z } from "zod";
 import { EquipmentTypeError } from "../types/equipmentTypeError.types";
 
+const tipoEquipamentoSchema = z.object({
+  nome: z.string().trim().min(1, "Nome é obrigatório")
+    .max(70, "Nome deve ter no máximo 70 caracteres"),
+  nota: z.string().trim().min(1, "Nota é obrigatória")
+    .max(150, "Nota deve ter no máximo 150 caracteres"),
+  ativo: z.boolean(),
+});
+
 export function useEquipmentTypeHook() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [nome, setNome] = useState<string>("");
-  const [nota, setNota] = useState<string>("");
-  const [ativo, setAtivo] = useState<boolean>(true);
   const [inputsErrors, setInputsErrors] = useState<Record<string, string>>({});
-
-  const tipoEquipamentoSchema = z.object({
-    nome: z.string().trim().min(1, "Nome é obrigatório")
-      .max(70, "Nome deve ter no máximo 70 caracteres"),
-    nota: z.string().trim().min(1, "Nota é obrigatória")
-      .max(150, "Nota deve ter no máximo 150 caracteres"),
-    ativo: z.boolean(),
-  });
-
 
   const getRegisters = useCallback(async (nomeFilter: string, idFilter: string, page = 1): Promise<EquipmentType[]> => {
     setIsLoading(true);

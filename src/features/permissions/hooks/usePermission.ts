@@ -37,7 +37,7 @@ export function usePermission() {
     } catch (err) {
       const mensagem = getErrorMessage(err);
       setError(mensagem);
-      throw new Error(mensagem);
+      throw new Error(mensagem, { cause: err });
     } finally {
       setIsLoading(false);
     }

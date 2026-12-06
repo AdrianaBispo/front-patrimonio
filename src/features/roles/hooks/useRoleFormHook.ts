@@ -106,7 +106,7 @@ export function useRoleFormHook() {
     } catch (err) {
       const message = getErrorMessage(err);
       setError(message);
-      throw new Error(message);
+      throw new Error(message, { cause: err });
     } finally {
       setIsLoading(false);
     }
@@ -128,7 +128,7 @@ export function useRoleFormHook() {
       } catch (err) {
         const message = getErrorMessage(err);
         setError(message);
-        throw new Error(message);
+        throw new Error(message, { cause: err });
       } finally {
         setIsLoading(false);
       }
@@ -155,7 +155,7 @@ export function useRoleFormHook() {
             ? err.message
             : getErrorMessage(err);
         setError(message);
-        throw new Error(message);
+        throw new Error(message, { cause: err });
       } finally {
         setIsLoadingData(false);
       }

@@ -34,7 +34,7 @@ export function useList() {
     } catch (error) {
         const message = getErrorMessage(error);
         setError(message);
-        throw new Error(message);
+        throw new Error(message, { cause: error });
     } finally {
       setIsLoading(false);
     }
@@ -49,7 +49,7 @@ export function useList() {
     } catch (error) {
       const message = getErrorMessage(error);
       setError(message);
-      throw new Error(message);
+      throw new Error(message, { cause: error });
   } finally {
     setIsLoading(false);
   }
@@ -65,7 +65,7 @@ export function useList() {
     } catch (error) {
         const message = getErrorMessage(error);
         setError(message);
-        throw new Error(message);
+        throw new Error(message, { cause: error });
     } finally {
       setIsLoading(false);
     }

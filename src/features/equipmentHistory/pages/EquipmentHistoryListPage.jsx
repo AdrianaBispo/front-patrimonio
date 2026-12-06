@@ -23,9 +23,10 @@ export default function EquipmentHistoryListPage() {
   const { t, i18n } = useTranslation();
   const { listHistory, isLoading, paginator } = useEquipmentHistoryHook();
   const [historicos, setHistoricos] = useState([]);
+  const emptyValue = "—";
 
   const loadPage = useCallback(
-    async (pagina) => {
+    async () => {
       try {
         const result = await listHistory(paginator.currentPage, PER_PAGE);
         setHistoricos(result.data);
@@ -33,7 +34,7 @@ export default function EquipmentHistoryListPage() {
         toast.error(t(error?.message) ?? t("errors.equipmentHistoryError"));
       }
     },
-    [listHistory, t],
+    [listHistory, paginator.currentPage, t],
   );
 
   useEffect(() => {

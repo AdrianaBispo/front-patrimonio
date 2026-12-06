@@ -35,7 +35,7 @@ export default function CategoryListPage() {
   useEffect(() => {
     loadPage(1);
     // carrega só na montagem; filtro dispara via Enter
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, []);
 
   const filterCategories = () => {

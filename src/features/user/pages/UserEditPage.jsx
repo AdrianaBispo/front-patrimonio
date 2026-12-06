@@ -33,7 +33,7 @@ export default function UserEditPage() {
     }
 
     loadUser(id)
-      .then(({ usuario, roles: listaRoles }) => {
+      .then(({ usuario }) => {
         setNome(usuario.nome ?? "");
         setCelular(usuario.celular ?? "");
         setEmail(usuario.email ?? "");

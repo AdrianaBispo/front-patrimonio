@@ -65,6 +65,7 @@ export default function EquipmentTypeListPage() {
 
     useEffect(() => {
         loadPage("", 1);
+        // eslint-disable-next-line @eslint-react/exhaustive-deps -- carga inicial
     }, []);
 
     const filter = () => {

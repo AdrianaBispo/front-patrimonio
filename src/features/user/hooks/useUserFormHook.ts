@@ -86,7 +86,7 @@ export function useUserFormHook() {
     } catch (err) {
       const message = getErrorMessage(err);
       setError(message);
-      throw new Error(message);
+      throw new Error(message, { cause: err });
     } finally {
       setIsLoadingData(false);
     }
@@ -110,7 +110,7 @@ export function useUserFormHook() {
       } catch (err) {
         const message = getErrorMessage(err);
         setError(message);
-        throw new Error(message);
+        throw new Error(message, { cause: err });
       } finally {
         setIsLoadingData(false);
       }
@@ -154,7 +154,7 @@ export function useUserFormHook() {
     } catch (err) {
       const message = getErrorMessage(err);
       setError(message);
-      throw new Error(message);
+      throw new Error(message, { cause: err });
     } finally {
       setIsLoading(false);
     }
@@ -176,7 +176,7 @@ export function useUserFormHook() {
       } catch (err) {
         const message = getErrorMessage(err);
         setError(message);
-        throw new Error(message);
+        throw new Error(message, { cause: err });
       } finally {
         setIsLoading(false);
       }

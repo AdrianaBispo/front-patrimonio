@@ -58,6 +58,7 @@ export default function EquipmentTypeEditPage() {
         };
 
         carregar();
+        // eslint-disable-next-line @eslint-react/exhaustive-deps -- carga por id
     }, [id]);
 
     async function handleSubmit(e) {
