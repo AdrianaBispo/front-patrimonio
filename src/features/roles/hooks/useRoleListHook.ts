@@ -53,7 +53,7 @@ export function useRoleListHook() {
     } catch (err) {
       const message = getErrorMessage(err);
       setError(message);
-      throw new Error(message);
+      throw new Error(message, { cause: err });
     } finally {
       setIsLoading(false);
     }

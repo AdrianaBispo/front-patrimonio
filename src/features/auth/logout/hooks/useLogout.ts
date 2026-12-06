@@ -18,7 +18,7 @@ export function useLogout() {
         : "Não foi possível sair.";
 
       setError(message);
-      throw new Error(message);
+      throw new Error(message, { cause: err });
     } finally {
       setIsLoading(false);
     }

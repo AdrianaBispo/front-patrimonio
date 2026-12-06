@@ -23,12 +23,13 @@ export default function UserListPage() {
       try {
         const result = await getRegisters();
         setListUsers(result);
-      } catch (e) {
-        toast.error(t(error?.message) ?? t("errors.userError"));
+      } catch (err) {
+        toast.error(t(err?.message) ?? t(error?.message) ?? t("errors.userError"));
       }
     };
 
     fetchRegisters();
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, []);
 
   const filterUsers = async () => {

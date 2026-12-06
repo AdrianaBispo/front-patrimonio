@@ -1,7 +1,6 @@
 import SideMenu from "./shared/components/SideMenu";
 import { Outlet } from "react-router-dom";
 import { Navigate } from "react-router-dom";
-import { getCookie } from "./utils/getCookie";
 import { useEffect, useState } from "react";
 import { authService } from "./features/auth/services/authService";
 import LoadingUI from "./shared/components/LoadingUI";

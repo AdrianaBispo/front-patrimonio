@@ -31,7 +31,8 @@ export const userService = {
   },
 
   async updateUser(id: string, usuario: UsuarioFormData) {
-    const { role_id, password, ...dados } = usuario;
+    const { role_id: _roleId, password, ...dados } = usuario;
+    void _roleId;
     const payload: Record<string, unknown> = {
       ...dados,
       departamento_id: null,
