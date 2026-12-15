@@ -5,17 +5,21 @@ import { useEffect, useState } from "react";
 import { authService } from "./features/auth/services/authService";
 import LoadingUI from "./shared/components/LoadingUI";
 import BurgerMenu from "./shared/components/BurguerMenu";
+import { AuthSessionProvider } from "./features/auth/session/AuthSessionContext";
 
 export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
+  const [sessionUser, setSessionUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isOpen, setIsOpen] = useState(true);
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        await authService.me();
+        const user = await authService.me();
+        setSessionUser(user);
         setAuthenticated(true);
       } catch {
+        setSessionUser(null);
         setAuthenticated(false);
       } finally {
         setLoading(false);
@@ -33,6 +37,7 @@ export default function App() {
     return <Navigate to="/auth" replace />;
   }
   return (
+    <AuthSessionProvider user={sessionUser}>
     <div className="relative flex h-screen overflow-hidden bg-bg-primary">
       {isOpen && (
         <button
@@ -66,5 +71,6 @@ export default function App() {
         </main>
       </div>
     </div>
+    </AuthSessionProvider>
   );
 }

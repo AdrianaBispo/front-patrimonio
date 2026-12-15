@@ -8,6 +8,8 @@ import { useList } from "../hooks/useListHook";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import { formatPhone } from "../../../shared/utils/formatPhone";
+import { useAuthSession } from "../../auth/session/AuthSessionContext";
+import { PERMISSIONS } from "../../auth/permissions";
 
 export default function UserListPage() {
   const navigate = useNavigate();
@@ -17,6 +19,7 @@ export default function UserListPage() {
   const [listUsers, setListUsers] = useState([]);
   const [valueFilterUser, setValueFilterUser] = useState("");
   const { t } = useTranslation();
+  const { can } = useAuthSession();
 
   useEffect(() => {
     const fetchRegisters = async () => {
@@ -45,6 +48,7 @@ export default function UserListPage() {
     <div className="max-w-7xl mx-auto">
       <div className="gap-2 mb-9 flex justify-between">
         <h3 className=" text-primary/80 mb-2">{t("user.list.title")}</h3>
+        {can(PERMISSIONS.usersCreate) && (
         <button
           className="flex justify-center gap-2 items-center rounded-md bg-primary px-8 py-1.5 text-sm/6 font-semibold text-white hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-primary/65"
           onClick={() => navigate("cadastrar")}
@@ -65,6 +69,7 @@ export default function UserListPage() {
           </svg>
           {t("user.list.add")}
         </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-9">
@@ -172,8 +177,12 @@ export default function UserListPage() {
 
                 <td className="whitespace-nowrap px-6 py-4 text-sm font-medium">
                   <div className="flex items-center gap-3">
-                    <EditButton onClick={() => navigate(`editar/${item.id}`)} />
-                    <DeleteButton onClick={() => setShowPopUp(true)} />{" "}
+                    {can(PERMISSIONS.usersUpdate) && (
+                      <EditButton onClick={() => navigate(`editar/${item.id}`)} />
+                    )}
+                    {can(PERMISSIONS.usersDelete) && (
+                      <DeleteButton onClick={() => setShowPopUp(true)} />
+                    )}
                     <ErrorDialog
                       showPopUp={showPopUp}
                       title={t("user.list.deactivateTitle")}

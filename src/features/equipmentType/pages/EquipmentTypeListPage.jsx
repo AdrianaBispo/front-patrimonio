@@ -6,6 +6,8 @@ import EditButton from "../../../shared/components/EditButton";
 import ErrorDialog from "../../../shared/components/ErrorDialog";
 import Pagination from "../../../shared/components/Pagination";
 import { useEquipmentTypeHook } from "../hooks/useEquipmentTypeHook";
+import { useAuthSession } from "../../auth/session/AuthSessionContext";
+import { PERMISSIONS } from "../../auth/permissions";
 
 const paginacaoInicial = {
     currentPage: 1,
@@ -42,6 +44,7 @@ function extrairPaginacao(result) {
 
 export default function EquipmentTypeListPage() {
     const navigate = useNavigate();
+    const { can } = useAuthSession();
     const [itemSelecionado, setItemSelecionado] = useState(null);
     const { isLoading, desactivateEquipmentType, activateEquipmentType, searchEquipmentType } =
         useEquipmentTypeHook();
@@ -105,6 +108,7 @@ export default function EquipmentTypeListPage() {
         <div className="max-w-7xl mx-auto">
             <div className="gap-2 mb-9 flex justify-between">
                 <h3 className=" text-primary/80 mb-2">Tipo de Equipamentos</h3>
+                {can(PERMISSIONS.equipmentTypesCreate) && (
                 <button
                     className="flex justify-center gap-2 items-center rounded-md bg-primary px-8 py-1.5 text-sm/6 font-semibold text-white hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-primary/65"
                     onClick={() => navigate("cadastrar")}
@@ -125,6 +129,7 @@ export default function EquipmentTypeListPage() {
                     </svg>
                     Adicionar
                 </button>
+                )}
             </div>
 
             {/* Table */}
@@ -207,8 +212,10 @@ export default function EquipmentTypeListPage() {
 
                                 <td className="whitespace-nowrap px-6 py-4 text-sm font-medium">
                                     <div className="flex items-center justify-end gap-3">
-                                        <EditButton onClick={() => navigate(`editar/${item.id}`)} />
-                                        {registroAtivo(item) ? (
+                                        {can(PERMISSIONS.equipmentTypesUpdate) && (
+                                            <EditButton onClick={() => navigate(`editar/${item.id}`)} />
+                                        )}
+                                        {registroAtivo(item) && can(PERMISSIONS.equipmentTypesDeactivate) && (
                                             <button
                                                 type="button"
                                                 onClick={() => setItemSelecionado(item)}
@@ -230,7 +237,8 @@ export default function EquipmentTypeListPage() {
                                                     />
                                                 </svg>
                                             </button>
-                                        ) : (
+                                        )}
+                                        {!registroAtivo(item) && can(PERMISSIONS.equipmentTypesActivate) && (
                                             <button
                                                 type="button"
                                                 onClick={() => setItemSelecionado(item)}

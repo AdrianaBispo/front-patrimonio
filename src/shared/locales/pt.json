@@ -216,6 +216,11 @@
       "passwordPlaceholder": "******",
       "submit": "Login"
     },
+    "forbidden": {
+      "title": "Acesso negado",
+      "description": "Você não tem permissão para ver esta tela.",
+      "back": "Ir para uma tela permitida"
+    },
     "validation": {
       "emailRequired": "E-mail é obrigatório",
       "emailInvalid": "E-mail inválido",

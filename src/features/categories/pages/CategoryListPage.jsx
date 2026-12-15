@@ -6,12 +6,15 @@ import { useTranslation } from "react-i18next";
 import EditButton from "../../../shared/components/EditButton";
 import Pagination from "../../../shared/components/Pagination";
 import { useCategoryListHook } from "../hooks/useCategoryListHook";
+import { useAuthSession } from "../../auth/session/AuthSessionContext";
+import { PERMISSIONS } from "../../auth/permissions";
 
 const PER_PAGE = 10;
 
 export default function CategoryListPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { can } = useAuthSession();
   const { listCategories, isLoading, paginator } = useCategoryListHook();
   const [categories, setCategories] = useState([]);
   const [filterValue, setFilterValue] = useState("");
@@ -46,6 +49,7 @@ export default function CategoryListPage() {
     <div className="max-w-7xl mx-auto">
       <div className="gap-2 mb-9 flex justify-between">
         <h3 className="text-primary/80 mb-2">{t("category.list.title")}</h3>
+        {can(PERMISSIONS.categoriesCreate) && (
         <button
           className="flex justify-center gap-2 items-center rounded-md bg-primary px-8 py-1.5 text-sm/6 font-semibold text-white hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-primary/65"
           onClick={() => navigate("cadastrar")}
@@ -66,6 +70,7 @@ export default function CategoryListPage() {
           </svg>
           {t("category.list.add")}
         </button>
+        )}
       </div>
 
       <div className="overflow-hidden border-border rounded-2xl shadow-md">
@@ -149,9 +154,11 @@ export default function CategoryListPage() {
 
                   <td className="whitespace-nowrap px-6 py-4 text-sm font-medium">
                     <div className="flex items-center justify-end gap-3">
+                      {can(PERMISSIONS.categoriesUpdate) && (
                       <EditButton
                         onClick={() => navigate(`editar/${item.id}`)}
                       />
+                      )}
                     </div>
                   </td>
                 </tr>

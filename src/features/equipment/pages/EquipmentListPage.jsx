@@ -6,12 +6,15 @@ import { useTranslation } from "react-i18next";
 import EditButton from "../../../shared/components/EditButton";
 import Pagination from "../../../shared/components/Pagination";
 import { useEquipmentListHook } from "../hooks/useEquipmentListHook";
+import { useAuthSession } from "../../auth/session/AuthSessionContext";
+import { PERMISSIONS } from "../../auth/permissions";
 
 const PER_PAGE = 10;
 
 export default function EquipmentListPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { can } = useAuthSession();
   const { listEquipments, isLoading, paginator } = useEquipmentListHook();
   const [equipments, setEquipments] = useState([]);
   const [filterValue, setFilterValue] = useState("");
@@ -46,6 +49,7 @@ export default function EquipmentListPage() {
     <div className="max-w-7xl mx-auto">
       <div className="mb-9 flex justify-between gap-2">
         <h3 className="mb-2 text-primary/80">{t("equipment.list.title")}</h3>
+        {can(PERMISSIONS.equipmentCreate) && (
         <button
           type="button"
           className="flex items-center justify-center gap-2 rounded-md bg-primary px-8 py-1.5 text-sm/6 font-semibold text-white hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-primary/65"
@@ -67,6 +71,7 @@ export default function EquipmentListPage() {
           </svg>
           {t("equipment.list.add")}
         </button>
+        )}
       </div>
 
       <div className="overflow-hidden rounded-2xl border-border shadow-md">
@@ -185,6 +190,7 @@ export default function EquipmentListPage() {
                   </td>
                   <td className="whitespace-nowrap px-6 py-4 text-sm font-medium">
                     <div className="flex items-center justify-end gap-3">
+                      {can(PERMISSIONS.equipmentUpdate) && (
                       <EditButton
                         onClick={() =>
                           navigate(`editar/${item.eqi_id ?? item.id}`, {
@@ -192,6 +198,7 @@ export default function EquipmentListPage() {
                           })
                         }
                       />
+                      )}
                     </div>
                   </td>
                 </tr>

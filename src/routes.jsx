@@ -9,6 +9,8 @@ import CategoryRoute from "./app/routes/categoryRoutes";
 import EquipmentTypeRoute from "./app/routes/equipmentTypeRoute";
 import EquipmentHistoryRoute from "./app/routes/equipmentHistoryRoute";
 import RoleRoute from "./app/routes/roleRoute";
+import HomeRedirect from "./features/auth/components/HomeRedirect";
+import ForbiddenPage from "./features/auth/pages/ForbiddenPage";
 
 export default function Router() {
   return (
@@ -16,7 +18,8 @@ export default function Router() {
       <Routes>
         <Route path="/auth/*" element={<AuthRoute />} />
         <Route path="/" element={<App />}>
-          <Route index element={<Navigate to="/users" replace />} />
+          <Route index element={<HomeRedirect />} />
+          <Route path="sem-permissao" element={<ForbiddenPage />} />
           <Route path="users/*" element={<UserRoute />} />
           <Route path="roles/*" element={<RoleRoute />} />
           <Route path="equipamentos/*" element={<EquipmentRoute />} />

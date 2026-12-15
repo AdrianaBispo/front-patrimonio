@@ -2,11 +2,18 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useLogout } from "../../features/auth/logout/hooks/useLogout";
+import { useAuthSession } from "../../features/auth/session/AuthSessionContext";
+import { PERMISSIONS } from "../../features/auth/permissions";
 
 export default function SideMenu() {
   const navigate = useNavigate();
   const { logout, isLoading: isLoggingOut } = useLogout();
+  const { can } = useAuthSession();
   const [configuracoesAbertas, setConfiguracoesAbertas] = useState(false);
+  const showSettings =
+    can(PERMISSIONS.categoriesView) ||
+    can(PERMISSIONS.equipmentTypesView) ||
+    can(PERMISSIONS.equipmentView);
 
   const handleLogout = async () => {
     try {
@@ -29,6 +36,7 @@ export default function SideMenu() {
       <ul>
         <li className="px-1 py-1"></li>
 
+        {showSettings && (
         <li className="w-full text-white">
           <button
             type="button"
@@ -57,6 +65,7 @@ export default function SideMenu() {
             id="submenu-configuracoes"
             className={`${configuracoesAbertas ? "flex" : "hidden"} w-full flex-col pl-4`}
           >
+            {can(PERMISSIONS.categoriesView) && (
             <li>
               <NavLink
                 to="/categorias"
@@ -81,6 +90,8 @@ export default function SideMenu() {
                 <span className="ms-3">Categorias</span>
               </NavLink>
             </li>
+            )}
+            {can(PERMISSIONS.equipmentTypesView) && (
             <li>
               <NavLink
                 to="/tipo-equipamento"
@@ -105,6 +116,8 @@ export default function SideMenu() {
                 <span className="ms-3">Tipo de Equipamentos</span>
               </NavLink>
             </li>
+            )}
+            {can(PERMISSIONS.equipmentView) && (
             <li>
               <NavLink
                 to="/equipamentos"
@@ -129,9 +142,12 @@ export default function SideMenu() {
                 <span className="ms-3">Equipamentos</span>
               </NavLink>
             </li>
+            )}
           </ul>
         </li>
+        )}
 
+        {can(PERMISSIONS.equipmentHistoryView) && (
         <li>
           <NavLink
             to="/historico-equipamentos"
@@ -155,6 +171,7 @@ export default function SideMenu() {
             <span className="ms-3">Histórico de Equipamentos</span>
           </NavLink>
         </li>
+        )}
 
         <li className="w-full text-white">
           <div className="flex items-center w-full sidebar-item-utilities">
@@ -175,6 +192,7 @@ export default function SideMenu() {
             <span> Usuários</span>
           </div>
           <ul className="flex flex-col pl-4">
+            {can(PERMISSIONS.usersView) && (
             <li>
               <NavLink
                 to="/users"
@@ -198,7 +216,9 @@ export default function SideMenu() {
                 <span className="ms-3">Usuários</span>
               </NavLink>
             </li>
+            )}
 
+            {can(PERMISSIONS.rolesView) && (
             <li>
               <NavLink
                 to="/roles"
@@ -222,6 +242,7 @@ export default function SideMenu() {
                 <span className="ms-3">Perfis</span>
               </NavLink>
             </li>
+            )}
 
             <li>
               <button
